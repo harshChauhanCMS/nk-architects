@@ -72,7 +72,7 @@ export function InnerHero({
   const imgs = Array.isArray(image) ? image : [image];
   const alts = Array.isArray(alt) ? alt : [alt];
   return (
-    <section className="relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
+    <section className="mobile-inner-hero relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
       {imgs.map((src, i) => (
         <Image
           key={src}
@@ -86,7 +86,7 @@ export function InnerHero({
       ))}
       <div className="absolute inset-0 bg-black/45" />
       <SocialIcons direction="col" className="intro-fade absolute left-6 top-[30%] md:left-[7.7vw] md:top-[37%]" />
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center md:top-[49.56%] md:translate-y-0">
+      <div className="mobile-hero-copy absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center md:top-[49.56%] md:translate-y-0">
         <h1 className="text-[52px] font-normal uppercase leading-none text-[#ececec] md:text-[clamp(56px,6.25vw,90px)]">
           {title}
         </h1>

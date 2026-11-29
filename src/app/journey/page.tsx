@@ -12,10 +12,11 @@ export const metadata: Metadata = {
 // From JOURNEY.pdf (1440 × 1936): photo flush left at y724 (938 tall), text at x671, footer 17px below.
 export default function JourneyPage() {
   return (
-    <div className="bg-black">
+    <div className="journey-page mobile-reference-page bg-black">
       <InnerHero title="Our Journey" subtitle={heroSubtitle} image="/images/journey-hero.jpg" alt="Dimly lit lounge with a bar and sculptural chandeliers" />
       <StorySection
         heading="Who We Are"
+        showMonogram
         image="/images/who-we-are.jpg"
         alt="Dining room with blue sculpted chairs and a brass chandelier"
         imageW="md:w-[41vw]"

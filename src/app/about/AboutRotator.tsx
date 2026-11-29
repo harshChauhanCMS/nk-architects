@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import StorySection from "@/components/StorySection";
 import { InnerHero } from "@/components/ui";
 import { heroSubtitle } from "@/lib/data";
@@ -79,16 +79,34 @@ const HOLD = 7000;
 export default function AboutRotator() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [manual, setManual] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const gesture = useRef<{ x: number; y: number } | null>(null);
+
+  function selectProfile(index: number, scrollToProfile = false) {
+    setActive(index);
+    setManual(true);
+    if (scrollToProfile && window.matchMedia("(max-width: 767px)").matches) {
+      requestAnimationFrame(() => profileRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      }));
+    }
+  }
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || manual) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setActive((i) => (i + 1) % people.length), HOLD);
-    return () => clearTimeout(t);
-  }, [active, paused]);
+    const t = setInterval(() => {
+      if (window.matchMedia("(min-width: 768px)").matches && !document.hidden) {
+        setActive((i) => (i + 1) % people.length);
+      }
+    }, HOLD);
+    return () => clearInterval(t);
+  }, [paused, manual]);
 
   return (
-    <div className="bg-black">
+    <div className="about-page mobile-reference-page bg-black">
       <InnerHero
         title="About Us"
         subtitle={heroSubtitle}
@@ -98,7 +116,17 @@ export default function AboutRotator() {
       />
 
       <div
-        className="relative grid"
+        ref={profileRef}
+        className="about-profiles relative grid touch-pan-y"
+        onTouchStart={(event) => { gesture.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+        onTouchEnd={(event) => {
+          if (!gesture.current) return;
+          const dx = event.changedTouches[0].clientX - gesture.current.x;
+          const dy = event.changedTouches[0].clientY - gesture.current.y;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) selectProfile((active + 1) % people.length);
+          gesture.current = null;
+        }}
+        onTouchCancel={() => { gesture.current = null; }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -114,12 +142,14 @@ export default function AboutRotator() {
           return (
             <div
               key={p.name}
-              className={`col-start-1 row-start-1 ${on ? "z-10" : "pointer-events-none z-0"}`}
+              className={`about-profile col-start-1 row-start-1 ${on ? "z-10" : "pointer-events-none z-0"}`}
+              style={{ "--profile-offset": `${(i - active) * 100}%` } as CSSProperties}
               aria-hidden={!on}
               inert={!on}
             >
               <StorySection
                 heading={p.name}
+                showMonogram
                 image={p.image}
                 alt={p.alt}
                 paragraphs={p.paragraphs}
@@ -130,21 +160,22 @@ export default function AboutRotator() {
             </div>
           );
         })}
-
-        {/* switcher — also lets visitors pick a founder or stop on one (hovering pauses the rotation) */}
-        <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-3 md:bottom-[5vw] md:left-[3vw] md:translate-x-0">
-          {people.map((p, i) => (
-            <button
-              key={p.name}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`Show ${p.name}`}
-              aria-pressed={i === active}
-              className={`h-2 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
-            />
-          ))}
-        </div>
       </div>
+      <nav aria-label="Choose a founder" className="about-controls relative z-20 mx-6 mb-10 grid grid-cols-2 gap-3 md:mx-auto md:max-w-lg">
+        {people.map((person, index) => (
+          <button
+            key={person.name}
+            type="button"
+            onClick={() => selectProfile(index, true)}
+            aria-label={`Show ${person.name}`}
+            aria-pressed={active === index}
+            className={`min-h-12 rounded border px-3 py-3 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${active === index ? "border-white bg-white text-black" : "border-white/40 text-white hover:bg-white/10"}`}
+          >
+            {person.name}
+          </button>
+        ))}
+      </nav>
+      <p className="sr-only" role="status">Showing {people[active].name}, profile {active + 1} of {people.length}</p>
     </div>
   );
 }

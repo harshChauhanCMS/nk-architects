@@ -31,13 +31,13 @@ const lineArt: { rotate: 90 | -90; className: string }[] = [
 
 export default function ServicesPage() {
   return (
-    <div className="relative overflow-hidden bg-black">
+    <div className="services-page mobile-reference-page relative overflow-hidden bg-black">
       {lineArt.map((a, i) => (
         <NkLineArt key={i} rotate={a.rotate} className={`hidden md:block ${a.className}`} />
       ))}
 
       {/* HERO */}
-      <section className="relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
+      <section className="mobile-inner-hero relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
         <Image
           src={images.servicesHero}
           alt="Landscaped rooftop lounge at night with bougainvillea pergola"
@@ -48,7 +48,7 @@ export default function ServicesPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/45" />
         <SocialIcons direction="col" className="intro-fade absolute left-6 top-[30%] md:left-[7.7vw] md:top-[37%]" />
-        <div className="absolute inset-x-0 top-[45.7%] -translate-y-[12%] px-6 text-center md:translate-y-0">
+        <div className="mobile-hero-copy absolute inset-x-0 top-[45.7%] -translate-y-[12%] px-6 text-center md:translate-y-0">
           <h1 className="text-[56px] font-normal uppercase leading-none text-[#ececec] md:text-[clamp(56px,6.25vw,90px)]">
             Services
           </h1>
@@ -62,7 +62,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SERVICE ROWS */}
-      <div className="relative space-y-16 pb-16 pt-14 md:space-y-[4.65vw] md:pb-[2.57vw] md:pt-[7.43vw]">
+      <div className="service-rows relative space-y-16 pb-16 pt-14 md:space-y-[4.65vw] md:pb-[2.57vw] md:pt-[7.43vw]">
         {services.map((s, i) => {
           const imageRight = i % 2 === 0;
           return (
@@ -70,11 +70,11 @@ export default function ServicesPage() {
               key={s.slug}
               id={s.slug}
               aria-labelledby={`${s.slug}-title`}
-              className="relative flex flex-col md:block md:h-[38.89vw]"
+              className="service-row relative flex flex-col md:block md:h-[38.89vw]"
             >
               {/* image + offset outline frame */}
               <div
-                className={`relative mx-6 aspect-[616/560] md:absolute md:top-0 md:mx-0 md:aspect-auto md:h-full md:w-[42.78vw] ${
+                className={`service-image relative mx-6 aspect-[616/560] md:absolute md:top-0 md:mx-0 md:aspect-auto md:h-full md:w-[42.78vw] ${
                   imageRight ? "md:right-0" : "md:left-0"
                 }`}
               >
@@ -98,11 +98,12 @@ export default function ServicesPage() {
 
               {/* text */}
               <div
-                className={`flex items-center px-6 pt-10 md:absolute md:inset-y-0 md:pt-0 ${
+                className={`service-copy relative flex items-center px-6 pt-10 md:absolute md:inset-y-0 md:pt-0 ${
                   imageRight ? "md:left-[8.61vw] md:right-[52vw] md:px-0" : "md:left-[50vw] md:right-[6vw] md:px-0"
                 }`}
               >
-                <div className="max-w-[600px] md:max-w-[39.6vw] md:-translate-y-[1.8vw]">
+                <NkLineArt rotate={-90} className="service-mobile-monogram hidden" />
+                <div className="relative max-w-[600px] md:max-w-[39.6vw] md:-translate-y-[1.8vw]">
                   <div id={`${s.slug}-title`} className="md:whitespace-nowrap">
                     <UnderlinedHeading size="text-[36px] md:text-[clamp(36px,4.17vw,60px)]" line="w-[66%]">
                       {s.title}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import type { Service } from "@/lib/data";
 
@@ -16,6 +16,7 @@ const STEP = 1.031; // (0.5w + 66/640·w + 0.855·0.5w) / w
 
 export default function ServicesCarousel({ services, initialIndex = 0 }: { services: Service[]; initialIndex?: number }) {
   const [index, setIndex] = useState(initialIndex);
+  const gesture = useRef<{ x: number; y: number } | null>(null);
   const n = services.length;
   const go = (d: number) => setIndex((i) => (i + d + n) % n);
 
@@ -28,7 +29,18 @@ export default function ServicesCarousel({ services, initialIndex = 0 }: { servi
   };
 
   return (
-    <div className="relative [--w:min(640px,82vw)]">
+    <div
+      className="services-carousel relative touch-pan-y [--w:min(640px,82vw)]"
+      onTouchStart={(event) => { gesture.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+      onTouchEnd={(event) => {
+        if (!gesture.current) return;
+        const dx = event.changedTouches[0].clientX - gesture.current.x;
+        const dy = event.changedTouches[0].clientY - gesture.current.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+        gesture.current = null;
+      }}
+      onTouchCancel={() => { gesture.current = null; }}
+    >
       <div className="grid">
         {services.map((s, i) => {
           const d = offsetOf(i);

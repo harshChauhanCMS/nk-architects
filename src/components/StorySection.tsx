@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NkLineArt from "./NkLineArt";
 import { EdgeFade, UnderlinedHeading } from "./ui";
 
 /**
@@ -8,6 +9,7 @@ import { EdgeFade, UnderlinedHeading } from "./ui";
  */
 export default function StorySection({
   heading,
+  showMonogram = false,
   paragraphs,
   image,
   alt,
@@ -23,6 +25,7 @@ export default function StorySection({
   textClass = "",
 }: {
   heading: string;
+  showMonogram?: boolean;
   paragraphs: string[];
   image: string;
   alt: string;
@@ -47,15 +50,16 @@ export default function StorySection({
   textClass?: string;
 }) {
   return (
-    <section className={`relative mt-6 mb-12 md:mt-[2.92vw] ${bottomGap}`}>
-      <div className={`relative aspect-[4/5] w-full md:absolute md:left-0 md:top-0 md:aspect-auto ${imageW} ${imageH} ${imageClass}`}>
+    <section className={`story-section relative mt-6 mb-12 md:mt-[2.92vw] ${bottomGap}`}>
+      <div className={`story-image relative aspect-[4/5] w-full md:absolute md:left-0 md:top-0 md:aspect-auto ${imageW} ${imageH} ${imageClass}`}>
         <Image src={image} alt={alt} fill sizes="(min-width: 768px) 43vw, 100vw" className="object-cover" />
         {/* soft fade into the black page, as in the design */}
         <EdgeFade side="right" />
       </div>
 
-      <div className={`px-6 pt-10 md:px-0 ${textLeft} ${textTop} ${minH} ${textClass}`}>
-        <div className={textMaxW}>
+      <div className={`story-copy relative px-6 pt-10 md:px-0 ${textLeft} ${textTop} ${minH} ${textClass}`}>
+        {showMonogram && <NkLineArt rotate={-90} className="story-mobile-monogram hidden" />}
+        <div className={`relative ${textMaxW}`}>
           <UnderlinedHeading size="text-[44px] md:text-[clamp(44px,5.56vw,80px)]" line="w-[61%]">
             {heading}
           </UnderlinedHeading>

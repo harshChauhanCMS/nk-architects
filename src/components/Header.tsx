@@ -51,7 +51,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 pt-6 md:pl-[7vw] md:pr-[7.6vw] md:pt-[30px]">
+      <header className="site-header absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 pt-6 md:pl-[7vw] md:pr-[7.6vw] md:pt-[30px]">
         <Logo className="intro-fade" />
         <button
           ref={burgerRef}

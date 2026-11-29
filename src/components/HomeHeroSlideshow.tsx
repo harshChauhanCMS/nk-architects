@@ -34,7 +34,8 @@ export default function HomeHeroSlideshow() {
             className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`}
           >
             <Image
-              {...slide}
+              src={slide.src}
+              alt={slide.alt}
               fill
               priority
               sizes="100vw"

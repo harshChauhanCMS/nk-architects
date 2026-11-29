@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import NkLineArt from "@/components/NkLineArt";
 import ContactForm from "./ContactForm";
 import { EdgeFade, InnerHero, UnderlinedHeading } from "@/components/ui";
 import { site } from "@/lib/data";
@@ -18,7 +19,7 @@ const body = "text-base leading-[1.46] text-[#e0e0e0] md:text-[clamp(16px,1.67vw
 
 export default function ContactPage() {
   return (
-    <div className="bg-black">
+    <div className="contact-page mobile-reference-page bg-black">
       <InnerHero
         title="Contact Us"
         subtitle="Reach out to N.K. Architects for additional planning and more information."
@@ -26,8 +27,8 @@ export default function ContactPage() {
         alt="Home theatre with red velvet sofas and a star ceiling"
       />
 
-      <section className="relative mt-6 mb-12 md:mt-[2.92vw] md:mb-[2.5vw] md:min-h-[64.8vw]">
-        <div className="relative aspect-[665/933] w-full md:absolute md:left-0 md:top-0 md:aspect-auto md:h-[64.8vw] md:w-[46.18vw]">
+      <section className="contact-section relative mt-6 mb-12 md:mt-[2.92vw] md:mb-[2.5vw] md:min-h-[64.8vw]">
+        <div className="contact-image relative aspect-[665/933] w-full md:absolute md:left-0 md:top-0 md:aspect-auto md:h-[64.8vw] md:w-[46.18vw]">
           <Image
             src="/images/contact-office.jpg"
             alt="N.K. Architects studio with a TV unit, blinds and an indoor tree"
@@ -38,19 +39,20 @@ export default function ContactPage() {
           <EdgeFade side="right" />
         </div>
 
-        <div className="px-6 pt-10 md:px-0 md:pl-[50.83vw] md:pr-[4vw] md:pt-[43px]">
+        <div className="contact-copy relative px-6 pt-10 md:px-0 md:pl-[50.83vw] md:pr-[4vw] md:pt-[43px]">
           <UnderlinedHeading size={heading} line="w-[48%]">
-            Get in touch with us
+            <span className="block md:inline">Get in touch</span>{" "}with us
           </UnderlinedHeading>
           <p className={`mt-5 max-w-[580px] md:mt-[19px] ${body}`}>
             Please fill the below form, we will get back to you for the solutions
           </p>
 
-          <div className="mt-8 md:ml-2 md:mt-[27px]">
+          <div className="contact-form-wrapper relative mt-8 md:ml-2 md:mt-[27px]">
+            <NkLineArt rotate={-90} className="contact-mobile-monogram hidden" />
             <ContactForm />
           </div>
 
-          <div className="mt-16 md:mt-[85px]">
+          <div className="contact-details mt-16 md:mt-[85px]">
             <UnderlinedHeading size={heading} line="w-[60%]">
               Contact details
             </UnderlinedHeading>

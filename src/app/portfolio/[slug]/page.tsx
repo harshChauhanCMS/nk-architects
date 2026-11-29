@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SocialIcons from "@/components/SocialIcons";
+import NkLineArt from "@/components/NkLineArt";
 import PortfolioVideo from "@/components/PortfolioVideo";
 import { projects } from "@/lib/data";
 
@@ -53,13 +54,18 @@ export default async function ProjectPage({
   const project = withDetail.find((p) => p.slug === slug);
   if (!project?.detail) notFound();
   const d = project.detail;
+  const hasMobileReference = [
+    "karol-bagh", "ats-villa", "malibu-towne",
+    "rajinder-nagar", "punjabi-bagh", "sahranpur",
+    "shanti-niketan", "dlf-3", "amaryllis",
+  ].includes(slug);
 
   const tile = "relative aspect-[536/409] overflow-hidden bg-[#111]";
 
   return (
-    <div className="bg-black">
+    <div data-project={slug} className={`project-page bg-black ${hasMobileReference ? "project-mobile-page mobile-reference-page" : ""}`}>
       {/* HERO */}
-      <section className="relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
+      <section className="mobile-inner-hero relative h-[70vh] min-h-[460px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
         <Image
           src={d.hero}
           alt={d.heroAlt}
@@ -78,7 +84,7 @@ export default async function ProjectPage({
           direction="col"
           className="intro-fade absolute left-6 top-[30%] md:left-[7.7vw] md:top-[37%]"
         />
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center md:top-[48.24%] md:translate-y-0">
+        <div className="mobile-hero-copy absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center md:top-[48.24%] md:translate-y-0">
           <h1
             className="text-[52px] font-normal uppercase leading-none md:text-[clamp(56px,6.25vw,90px)]"
             style={{
@@ -97,7 +103,7 @@ export default async function ProjectPage({
 
       {/* STORY + GALLERY */}
       <section
-        className="mx-auto max-w-[1164px] px-6 pb-16 pt-10 md:pb-[calc(127px-var(--row-gap)-var(--gallery-shift))] md:pt-[33px]"
+        className="project-story relative mx-auto max-w-[1164px] px-6 pb-16 pt-10 md:pb-[calc(127px-var(--row-gap)-var(--gallery-shift))] md:pt-[33px]"
         style={
           {
             "--row-gap": `${d.galleryRowGap ?? 50}px`,
@@ -106,6 +112,7 @@ export default async function ProjectPage({
           } as React.CSSProperties
         }
       >
+        {hasMobileReference && <NkLineArt rotate={-90} className="project-mobile-monogram hidden" />}
         {/* heading: offsets and underline are em-based (80px design size) so they scale with the font */}
         <h2
           className="relative pb-3 text-[44px] font-normal uppercase leading-none md:text-[clamp(44px,5.56vw,80px)]"
@@ -127,13 +134,13 @@ export default async function ProjectPage({
           />
         </h2>
 
-        <div className="mt-8 space-y-[1.46em] text-base leading-[1.46] text-[#cdcdcd] md:mt-[36px] md:mr-[-30px] md:text-[clamp(16px,1.67vw,24px)]">
+        <div className="project-copy relative mt-8 space-y-[1.46em] text-base leading-[1.46] text-[#cdcdcd] md:mt-[36px] md:mr-[-30px] md:text-[clamp(16px,1.67vw,24px)]">
           {d.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-[calc(44px+var(--gallery-shift))] md:max-w-[1112px] md:gap-x-[40px] md:gap-y-[var(--row-gap)]">
+        <div className="project-gallery relative mt-10 grid gap-6 sm:grid-cols-2 md:mt-[calc(44px+var(--gallery-shift))] md:max-w-[1112px] md:gap-x-[40px] md:gap-y-[var(--row-gap)]">
           {d.gallery.map((g) => (
             <div
               key={g.src}
@@ -161,7 +168,7 @@ export default async function ProjectPage({
           {/* video slot */}
           {(d.videoSlot ?? true) && (
             <div
-              className={`${tile} ${d.video ? "" : "flex items-center justify-center bg-transparent"}`}
+              className={`project-video ${tile} ${d.video ? "" : "flex items-center justify-center bg-transparent"}`}
             >
               {d.video ? (
                 <PortfolioVideo src={d.video} />

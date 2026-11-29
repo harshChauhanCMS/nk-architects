@@ -9,9 +9,9 @@ import { images, projects, services, testimonials } from "@/lib/data";
 
 export default function Home() {
   return (
-    <>
+    <div className="home-page">
       {/* HERO — 1440×682 in the design */}
-      <section className="relative h-[60vh] min-h-[420px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
+      <section className="home-hero relative h-[60vh] min-h-[420px] md:h-auto md:min-h-0 md:aspect-[1440/682]">
         <HomeHeroSlideshow />
         {/* dark veil that lifts on page load (intro state = design frame 1) */}
         <div className="hero-dim absolute inset-0 bg-black/45" />
@@ -20,11 +20,11 @@ export default function Home() {
       </section>
 
       {/* grey strip between sections */}
-      <div className="h-5 bg-panel-2 md:h-[2.3vw]" />
+      <div className="home-divider h-5 bg-panel-2 md:h-[2.3vw]" />
 
       {/* OUR JOURNEY */}
-      <section className="grid bg-black md:min-h-[43.6vw] md:grid-cols-[58fr_42fr]">
-        <div className="relative flex items-center overflow-hidden px-6 py-16 md:pl-[8.7vw] md:pr-[4vw]">
+      <section className="home-journey grid bg-black md:min-h-[43.6vw] md:grid-cols-[58fr_42fr]">
+        <div className="home-panel relative flex items-center overflow-hidden px-6 py-16 md:pl-[8.7vw] md:pr-[4vw]">
           {/* faint oversized NK monogram line-art, as in the design */}
           <NkLineArt rotate={-90} className="left-[-136px] top-[-10px] w-[481px] md:left-[-9.4vw] md:top-[-0.7vw] md:w-[33.4vw]" />
           <div className="relative max-w-[650px]">
@@ -39,22 +39,23 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="relative min-h-[320px] md:min-h-0">
+        <div className="home-journey-image relative min-h-[320px] md:min-h-0">
           <Image src={images.journey} alt="Staircase and double-height atrium" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
           <EdgeFade side="left" />
         </div>
       </section>
 
-      <div className="h-5 bg-panel-2 md:h-[3.26vw]" />
+      <div className="home-divider h-5 bg-panel-2 md:h-[3.26vw]" />
 
       {/* ABOUT US */}
-      <section className="grid bg-black md:min-h-[46vw] md:grid-cols-[46fr_54fr]">
-        <div className="relative order-2 min-h-[360px] md:order-1 md:min-h-0">
+      <section className="home-about grid bg-black md:min-h-[46vw] md:grid-cols-[46fr_54fr]">
+        <div className="home-about-image relative order-2 min-h-[360px] md:order-1 md:min-h-0">
           <Image src={images.founders} alt="Founders Neha Gupta and Karan Singh" fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
           <EdgeFade side="right" />
         </div>
-        <div className="order-1 flex items-center px-6 py-16 md:order-2 md:pl-[3vw] md:pr-[8.7vw]">
-          <div className="max-w-[650px]">
+        <div className="home-panel home-about-panel relative order-1 flex items-center px-6 py-16 md:order-2 md:pl-[3vw] md:pr-[8.7vw]">
+          <NkLineArt rotate={-90} className="home-about-monogram hidden" />
+          <div className="relative max-w-[650px]">
             <UnderlinedHeading>About Us</UnderlinedHeading>
             <div className={`mt-8 space-y-4 ${panelText}`}>
                 <p>
@@ -75,17 +76,17 @@ export default function Home() {
       </section>
 
       {/* PORTFOLIO + SERVICES — #121212 background */}
-      <div className="bg-[#121212]">
-        <section className="mx-auto max-w-[1164px] px-6 pt-14 md:pt-[54px]">
+      <div className="home-work bg-[#121212]">
+        <section className="home-portfolio mx-auto max-w-[1164px] px-6 pt-14 md:pt-[54px]">
           <SectionTitle>Portfolio</SectionTitle>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-[44px] md:grid-cols-3">
+          <div className="home-project-grid mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-[44px] md:grid-cols-3">
             {projects.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
         </section>
 
-        <section className="overflow-hidden pb-16 pt-20 md:pb-[54px] md:pt-[102px]">
+        <section className="home-services overflow-hidden pb-16 pt-20 md:pb-[54px] md:pt-[102px]">
           <SectionTitle>Services</SectionTitle>
           <div className="mt-8 md:mt-4">
             <ServicesCarousel services={services} initialIndex={0} />
@@ -97,8 +98,8 @@ export default function Home() {
       </div>
 
       {/* TESTIMONIALS — 1440×668, #121212 */}
-      <section id="testimonials" className="border-t border-white/5 bg-[#121212] px-6 pb-20 pt-12 md:min-h-[641px] md:pb-[60px] md:pt-[34px]">
-        <SectionTitle>Client Testimonials</SectionTitle>
+      <section id="testimonials" className="home-testimonials border-t border-white/5 bg-[#121212] px-6 pb-20 pt-12 md:min-h-[641px] md:pb-[60px] md:pt-[34px]">
+        <SectionTitle><span className="md:hidden">Testimonial</span><span className="hidden md:inline">Client Testimonials</span></SectionTitle>
         <p className="mx-auto mt-6 max-w-[1040px] text-center text-base leading-[1.6] text-[#dcdcdc] md:mt-[38px] md:text-[24px] md:leading-[40px]">
           Explore how we&apos;ve helped homeowners and businesses achieve their goals, exceeding expectations through
           innovative design and meticulous execution. Let our clients&apos; experiences inspire you —&nbsp; we&apos;re
@@ -109,6 +110,6 @@ export default function Home() {
         </div>
       </section>
 
-    </>
+    </div>
   );
 }
